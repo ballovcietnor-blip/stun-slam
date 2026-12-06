@@ -140,3 +140,4 @@ public class StunSlamClient implements ClientModInitializer {
         client.gameMode.attack(player, target);
         player.swing(InteractionHand.MAIN_HAND);
     }
+}
