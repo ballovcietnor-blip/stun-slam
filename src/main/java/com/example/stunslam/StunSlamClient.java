@@ -36,7 +36,7 @@ public class StunSlamClient implements ClientModInitializer {
             while (toggleKey.consumeClick()) {
                 enabled = !enabled;
                 if (client.player != null) {
-                    client.player.displayClientMessage(
+                    client.gui.hud.setOverlayMessage(
                         Component.literal("Stun Slam: " + (enabled ? "on" : "off")), true);
                 }
             }
@@ -45,7 +45,7 @@ public class StunSlamClient implements ClientModInitializer {
             if (!enabled || cooldown > 0) return;
 
             LocalPlayer player = client.player;
-            if (player == null || client.level == null || client.gameMode == null || client.screen != null) return;
+            if (player == null || client.level == null || client.gameMode == null || client.gui.screen() != null) return;
 
             // Singleplayer practice only: does nothing on multiplayer servers
             if (client.getSingleplayerServer() == null) return;
@@ -100,4 +100,4 @@ public class StunSlamClient implements ClientModInitializer {
             cooldown = 20;
         });
     }
-          }
+                        }
